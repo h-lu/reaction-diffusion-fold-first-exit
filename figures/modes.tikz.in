@@ -1,0 +1,59 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ axis/.style={draw=black!75,thin},guide/.style={draw=black!60,densely dotted},
+ stem/.style={draw=river,line width=1.2pt}]
+ \definecolor{river}{RGB}{16,86,141}
+ \definecolor{clay}{RGB}{182,68,20}
+ \definecolor{pine}{RGB}{0,103,96}
+ \definecolor{tint}{RGB}{222,239,236}
+ \node[anchor=west] at (-.26,4.40) {\textbf{(a)}\quad Spatial coefficients};
+ \node[anchor=west] at (5.72,4.40) {\textbf{(b)}\quad Free heat factors};
+ \fill[tint] (0,0) rectangle (1.8975,3.91);
+ \draw[black!65,dashed] @boundary@ -- ++(0,3.91);
+ \node at (.949,3.59) {Kept};
+ \node at (3.46,3.59) {Omitted};
+ \draw[axis] (0,1.24) -- (0,0) -- (5.02,0);
+ \draw[axis] (0,2.11) -- ++(5.02,0);
+ \draw[axis] (0,3.35) -- (0,2.11);
+ \draw[axis] (0,3.24) -- ++(-.07,0) node[left] {$1$};
+ \draw[axis] (0,.79903) -- ++(-.07,0) node[left] {$\tfrac1{\sqrt2}$};
+ \begin{scope}[yshift=2.11cm]
+ \node[anchor=west] at (2.94,.71) {$h_6/\alpha_6$};
+ \foreach \pt in {@input0@,@input1@}{
+   \draw[stem] \pt -- ++(0,-1.13);
+   \fill[river] \pt circle (.077);
+ }
+ \end{scope}
+ \foreach \j in {0,2,6,8,14}{
+   \draw[axis] (.345*\j,0) -- ++(0,-.07) node[below] {$\j$};
+   \draw[axis] (.345*\j,2.11) -- ++(0,-.07) node[below] {$\j$};
+ }
+ \draw[pine,line width=1.3pt] @product0@ -- ++(0,-.79903);
+ \fill[pine] @product0@ ++(-.079,-.079) rectangle ++(.158,.158);
+ \draw[stem] @product1@ -- ++(0,-.79903);
+ \fill[river] @product1@ circle (.077);
+ \node at (3.29,.63) {$e_6 e_8$};
+ \node at (2.51,-.90) {Mode $j$};
+ \begin{scope}[xshift=6.54cm]
+ \draw[axis] (0,3.34) -- (0,0) -- (4.64,0);
+ \foreach \x/\s in {0/0.1,1.16/1,2.32/10,3.48/100,4.64/1000}{
+   \draw[axis] (\x,0) -- ++(0,-.07) node[below] {$\s$};
+ }
+ \draw[axis] (0,0) -- ++(-.07,0) node[left] {$0$};
+ \draw[axis] (0,3.19) -- ++(-.07,0) node[left] {$1$};
+ \draw[axis] (0,1.17354) -- ++(-.07,0) node[left] {$e^{-1}$};
+ \draw[guide] (0,1.17354) -- @slowpoint@ -- (3.48,0);
+ \draw[guide] @fastpoint@ -- (1.16,0);
+ \draw[river,line width=1.15pt,line join=round] plot coordinates {
+@fast@
+ };
+ \draw[clay,line width=1.15pt,dash pattern=on 5pt off 2pt,line join=round] plot coordinates {
+@slow@
+ };
+ \fill[river] @fastpoint@ circle (.074);
+ \fill[clay] @slowpoint@ ++(0,.105) -- ++(.105,-.105)
+   -- ++(-.105,-.105) -- ++(-.105,.105) -- cycle;
+ \node[river] at (1.52,2.31) {$e^{-Mt}$};
+ \node[clay] at (3.85,2.89) {$e^{-\ep Mt}$};
+ \node at (2.32,-.90) {Scaled fast time $Mt$};
+ \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,55 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+    axis/.style={black!72,thin},guide/.style={black!60,densely dotted}]
+ \definecolor{river}{RGB}{16,86,141}
+ \definecolor{clay}{RGB}{182,68,20}
+ \definecolor{pine}{RGB}{0,112,103}
+ \node[anchor=west] at (-.40,4.70) {\textbf{(a)}\quad Airy profile};
+ \draw[axis] (0,4.14) -- (0,0) -- (5.12,0);
+ \foreach \x/\s in {0/-4,1.52/-2,3.04/0,4.56/2}{
+   \draw[axis] (\x,0) -- ++(0,-.06) node[below] {$\s$};
+ }
+ \foreach \y/\s in {.345/-2,1.725/0,3.105/2}{
+   \draw[axis] (0,\y) -- ++(-.06,0) node[left] {$\s$};
+ }
+ \draw[guide] (3.04,0) -- (3.04,1.725) -- (0,1.725);
+ \draw[black!80,densely dotted,line width=.72pt] (@poleX@,0) -- (@poleX@,4.23)
+    node[above,black] {$\zeta$};
+ \draw[clay,dashed,line width=.93pt] plot coordinates {
+@root@};
+ \draw[river,line width=1.1pt] plot coordinates {
+@airy@};
+ \draw[pine,line width=1pt,fill=white] @leftMark@ circle (.074);
+ \node[river] at (3.27,2.76) {$\hat x(\hat s)$};
+ \node[clay] at (1.53,1.22) {$-\sqrt{-\hat s}$};
+ \node at (2.56,-.73) {$\hat s=\beta s$};
+ \begin{scope}[shift={(6.83,0)}]
+   \node[anchor=west] at (-.47,4.70) {\textbf{(b)}\quad Inverse time};
+   \draw[axis] (0,4.14) -- (0,0) -- (4.88,0);
+   \foreach \x/\s in {0/1,.69/2,2.07/4,3.45/6,4.83/8}{
+     \draw[axis] (\x,0) -- ++(0,-.06) node[below] {$\s$};
+   }
+   \foreach \y/\s in {0/{1.2},1.22/{1.6},2.44/{2.0}}{
+     \draw[axis] (0,\y) -- ++(-.06,0) node[left] {$\s$};
+   }
+   \draw[black!80,densely dotted,line width=.72pt] (0,@poleY@)
+      node[left,black] {$\zeta$} -- (4.83,@poleY@);
+   \draw[clay,dashed,line width=.93pt] plot coordinates {
+@tail@};
+   \draw[river,line width=1.1pt] plot coordinates {
+@inverse@};
+   \draw[pine,line width=1pt,fill=white] @rightMark@ circle (.074);
+   \node[river] at (1.14,3.02) {$\hat s(\hat x)$};
+   \draw[clay,thin] (.40,1.53) -- (1.69,1.02) node[right] {$\zeta-1/\hat x$};
+   \node at (2.41,-.73) {$\hat x=\kappa W/\beta$};
+ \end{scope}
+ \node[anchor=west] at (-.40,-1.43) {\textbf{(c)}\quad Actual inverse $s_\varepsilon(x)$};
+ \node[anchor=east] at (11.62,-1.43) {Schematic intervals};
+ \draw[black!65,->] (.26,-2.43) -- (11.22,-2.43) node[right,black] {$x$};
+ \draw[river,line width=1.15pt] (.55,-2.43) -- (5.43,-2.43);
+ \draw[pine,dashed,line width=1.15pt] (5.43,-2.43) -- (10.58,-2.43);
+ \foreach \x/\s in {.55/R_0,5.43/M,10.58/{p_\rho/\eta}}{
+   \draw[line width=.75pt] (\x,-2.30) -- (\x,-2.56) node[below] {$\s$};
+ }
+ \node[river,above] at (2.99,-2.34) {First variation};
+ \node[pine,above] at (8.01,-2.34) {Frozen travel time};
+\end{tikzpicture}

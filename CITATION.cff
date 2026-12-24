@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript."
+title: "Airy delay and sharp Galerkin resolution for first exit at a reaction-diffusion fold"
+authors:
+  - family-names: Lu
+    given-names: Haibo
+    affiliation: Shanghai Institute of Technology
+date-released: 2026-12-24
+version: 1.0.0
+type: article
+url: https://github.com/h-lu/reaction-diffusion-fold-first-exit
+license: CC-BY-4.0

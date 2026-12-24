@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+    axis/.style={black!75,thin,->},
+    guide/.style={black!55,densely dotted},
+    pathA/.style={river,line width=1.18pt},
+    pathB/.style={clay,line width=1.02pt,dash pattern=on 4pt off 2pt},
+    pathC/.style={pine,line width=1.1pt,dash pattern=on 5pt off 2pt on 1pt off 2pt}]
+ \definecolor{river}{RGB}{16,86,141}
+ \definecolor{clay}{RGB}{182,68,20}
+ \definecolor{pine}{RGB}{0,112,103}
+ \coordinate (F) at (4.92,2.08);
+ \coordinate (R) at (7.72,2.08);
+ \coordinate (E) at (7.72,.66);
+ \draw[axis] (0,0) -- (9.83,0) node[right] {$a$};
+ \draw[axis] (0,0) -- (0,5.85) node[above] {$b$};
+ \draw[guide] (0,5.22) node[left,black] {$b_0$} -- (3.14,5.22);
+ \draw[guide] (0,2.08) node[left,black] {$b_0-T_N$} -- (F);
+ \draw[guide] (0,.66) node[left,black] {$b_0-\theta_{e,N}$} -- (E);
+ \draw[black!75,line width=.72pt] (7.72,0) node[below] {$\rho$}
+    -- (7.72,3.03) node[above,black] {Exit section};
+ \draw[black!65,->] (8.61,5.27) -- (8.61,3.88)
+    node[midway,left,black] {Increasing $\theta$};
+ \draw[pathB,->] (2.23,5.22) .. controls (2.39,4.57) and (2.66,3.85) .. (2.99,3.28);
+ \draw[pathB] (2.99,3.28) .. controls (3.46,2.52) and (4.05,2.08) .. (F);
+ \draw[pathC,->] (F) -- (6.58,2.08);
+ \draw[pathC] (6.58,2.08) -- (R);
+ \draw[pathA,->] (.79,5.22) .. controls (1.63,5.17) and (1.65,4.08) .. (2.08,3.35);
+ \draw[pathA,->] (2.08,3.35) .. controls (2.63,2.34) and (3.61,1.34) .. (4.86,1.03);
+ \draw[pathA] (4.86,1.03) .. controls (5.65,.83) and (6.70,.72) .. (E);
+ \fill[river] (.79,5.22) circle (.069);
+ \draw[clay,line width=.85pt,fill=white] (2.23,5.22) circle (.070);
+ \draw[black,line width=.9pt,fill=white] (F) circle (.080);
+ \draw[pine,line width=.9pt,fill=white] (R) ++(-.072,-.072) rectangle ++(.144,.144);
+ \fill[river] (E) circle (.083);
+ \node[anchor=south] at (1.49,5.34) {Entrance};
+ \draw[thin] (2.72,4.00) -- (3.10,4.40) node[right] {Attracting equilibria};
+ \node[river] at (1.02,2.91) {Actual};
+ \draw[river,thin] (1.60,2.91) -- (2.31,2.91);
+ \node[above] at (4.92,2.20) {Fold};
+ \node[above,pine] at (6.48,2.20) {Frozen};
+ \draw[guide] (7.83,2.08) -- (8.50,2.08);
+ \draw[guide] (7.83,.66) -- (8.50,.66);
+ \draw[<->,line width=.6pt] (8.26,.66) -- (8.26,2.08)
+    node[midway,right] {Delay};
+ \node[river,anchor=north east] at (7.62,.63) {First hit};
+\end{tikzpicture}

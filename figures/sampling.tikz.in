@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,axis/.style={black!75,thin}]
+ \definecolor{river}{RGB}{16,86,141}
+ \definecolor{clay}{RGB}{182,68,20}
+ \definecolor{pine}{RGB}{0,112,103}
+ \definecolor{tint}{RGB}{222,239,236}
+ \node[anchor=west] at (-.52,3.51) {\textbf{(a)}\quad One slow input at the cut $N_k$};
+ \fill[tint] (0,1.23) rectangle (4.55,2.72);
+ \draw[axis,->] (0,1.32) -- (11.07,1.32) node[right,black] {$j$};
+ \draw[densely dashed,black!80] (4.55,.88) -- (4.55,2.89);
+ \foreach \x in {.28,.58,2.78,3.08}{
+    \fill[black!75] (\x,1.32) circle (.066);
+ }
+ \foreach \x in {5.16,5.46}{
+    \draw[fill=river,river] (\x,1.32) circle (.072);
+ }
+ \foreach \x in {8.47,8.77}{
+    \draw[black!80,fill=white,line width=.8pt] (\x,1.32) circle (.070);
+ }
+ \node at (1.70,1.61) {$\cdots$};
+ \node at (6.90,1.61) {$\cdots$};
+ \node at (10.03,1.61) {$\cdots$};
+ \node at (2.21,2.31) {$P_{N_k}w=w_{k-1}$};
+ \node[river] at (5.66,2.31) {$p_k$};
+ \node at (8.83,2.31) {Tail $w-w_k$};
+ \node[below] at (.43,1.21) {$0,1$};
+ \node[below] at (2.93,1.21) {$N_{k-1},N_{k-1}+1$};
+ \node[below,river] at (5.50,1.21) {$N_k,N_k+1$};
+ \node[below] at (8.62,1.21) {$N_{k+1},N_{k+1}+1$};
+ \node[anchor=west] at (-.52,.02) {\textbf{(b)}\quad Weight per unit of $\log t$};
+ \begin{scope}[shift={(.41,-3.95)}]
+   \draw[axis] (0,2.85) -- (0,0) -- (10.35,0);
+   \foreach \x/\s in {0/-8,1.38/-6,2.76/-4,4.14/-2,5.52/0,6.90/2,8.28/4,9.66/6}{
+     \draw[axis] (\x,0) -- ++(0,-.064) node[below] {$\s$};
+   }
+   \foreach \y/\s in {0/0,.68/{0.1},1.36/{0.2},2.04/{0.3}}{
+     \draw[axis] (0,\y) -- ++(-.068,0) node[left] {$\s$};
+   }
+   \draw[clay,line width=1.06pt] plot coordinates {
+@early@};
+   \draw[black!80,dash pattern=on 1.2pt off 1.45pt,line width=.92pt] plot coordinates {
+@middle@};
+   \draw[river,dash pattern=on 4pt off 2pt,line width=1.06pt] plot coordinates {
+@late@};
+   \node[above,clay] at @earlyPeak@ {$\lambda=e^4$};
+   \node[above] at @middlePeak@ {$\lambda=1$};
+   \node[above,river] at @latePeak@ {$\lambda=e^{-4}$};
+   \node at (5.18,-.80) {$\log t$ in frozen fast time};
+ \end{scope}
+\end{tikzpicture}

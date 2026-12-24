@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+    axis/.style={black!75,thin},guide/.style={black!60,densely dotted}]
+ \definecolor{river}{RGB}{16,86,141}
+ \definecolor{clay}{RGB}{182,68,20}
+ \definecolor{pine}{RGB}{0,112,103}
+ \coordinate (A) at @oneEnd@;
+ \coordinate (B) at @manyEnd@;
+ \coordinate (P) at @same@;
+ \coordinate (U) at @onePair@;
+ \coordinate (V) at @manyPair@;
+ \draw[axis] (0,5.81) -- (0,0) -- (9.84,0);
+ \foreach \x/\s in {0/{-0.02},1.36/0,4.08/{0.04},6.80/{0.08},9.52/{0.12}}{
+   \draw[axis] (\x,0) -- ++(0,-.07) node[below] {$\s$};
+ }
+ \node at (4.76,-.83) {Fast mean $a$};
+ \node[rotate=90] at (-1.60,2.93) {$10^3(\theta-T_{12})$};
+ \draw[guide] (0,.85) node[left,black] {$0$} -- (9.52,.85);
+ \draw[guide] (0,@foldY@) node[left,black] {$@foldValue@$} -- (9.52,@foldY@);
+ \node[above] at (7.68,.86) {$\theta=T_{12}$};
+ \node[above] at (7.68,@foldY@) {$\theta=T_1$};
+ \draw[guide] (0,0 |- A) node[left,black] {$@oneValue@$} -- (A);
+ \draw[guide] (0,0 |- B) node[left,black] {$@manyValue@$} -- (P);
+ \draw[axis] (9.52,0) -- (9.52,5.69) node[above,black] {$a=\rho$};
+ \draw[river,dashed,line width=1.12pt] plot coordinates {
+@one@};
+ \draw[clay,line width=1.12pt] plot coordinates {
+@many@};
+ \node[river] at (2.46,5.03) {Rank $1$};
+ \node[clay] at (2.60,1.71) {Rank $12$};
+ \draw[pine,line width=.72pt] (P) -- (B);
+ \draw[pine,line width=.72pt] (U) -- (V);
+ \node[pine,above] at (6.90,3.85) {Equal times};
+ \node[pine,anchor=west] at (4.20,4.58) {Equal means};
+ \foreach \pt in {A,P,U}{
+   \draw[river,fill=white,line width=.9pt] (\pt) circle (.077);
+ }
+ \foreach \pt in {B,V}{
+   \fill[clay] (\pt) ++(0,.11) -- ++(.10,-.11) -- ++(-.10,-.11)
+      -- ++(-.10,.11) -- cycle;
+ }
+ \draw[guide] (A) -- ++(.67,0);
+ \draw[guide] (B) -- ++(.67,0);
+ \draw[<->,line width=.62pt] (10.00,0 |- B) -- (10.00,0 |- A);
+\end{tikzpicture}
