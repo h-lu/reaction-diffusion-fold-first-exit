@@ -1,41 +1,127 @@
 # Airy delay and sharp Galerkin resolution for first exit at a reaction-diffusion fold
 
-**[Read the full 67-page manuscript](first-exit.pdf)** · [LaTeX source](first-exit.tex) · [Frozen source and reproduction archive](first-exit-roadmap-source.zip)
+**Haibo Lu · Shanghai Institute of Technology · 24 December 2026**
 
-## Problem and main results
+[Read the 67-page paper](first-exit.pdf) · [Download LaTeX](first-exit.tex) · [Frozen paper and reproducibility archive](first-exit-roadmap-source.zip) · [Detailed reproduction instructions](REPRODUCIBILITY.md)
 
-This work studies first exit near a fold in a fast–slow reaction–diffusion system on a fixed Neumann interval. It asks how many spatial modes must be retained to predict the exit of the full PDE when the small time-scale ratio tends to zero.
+## What problem does this paper solve?
 
-- The first-exit time has a reduced fold time followed by a positive Airy delay of order `ε^(2/3)`.
-- The exit time and both exit fields admit expansions through order `ε`, including logarithmic terms, with remainders uniform in the PDE and Galerkin rank.
-- Outside the affine-feedback exceptional case specified in the paper, the sharp worst-case truncation error is of order `N^(-2h-2) (N^(-2d) + ε)`, with reaction-dependent `d ∈ {0,1,2}`. The paper establishes necessary and sufficient resolution conditions for prescribed accuracy in the double limit.
+When a slowly changing system reaches a fold, its attracting equilibrium disappears. Yet its actual trajectory may remain nearby for a while before jumping away. This delay is familiar in ordinary differential equations. In a reaction–diffusion equation, however, the state is an entire spatial field: arbitrarily many spatial modes can influence when the jump takes place and what the fields look like at exit.
 
-The starting point is Engel, Hummel, Kuehn, Popović, Ptashnyk and Zacharis's reaction–diffusion fold system and its fixed-rank Galerkin transition. The paper addresses the joint rank and small-parameter limit for first exit. Figure 1 on page 2 is the proof roadmap; Figures 2, 5, 8 and 12 show different views of a reproducible computed trajectory and truncation comparisons.
+The central question is **how many spatial modes must a Galerkin approximation retain to predict the first exit of the full PDE, as the fast–slow time-scale ratio tends to zero?** A fixed finite-dimensional approximation alone cannot answer this question.
 
-Haibo Lu, Shanghai Institute of Technology, 24 December 2026
+The starting point is Engel, Hummel, Kuehn, Popović, Ptashnyk and Zacharis's work on geometric singular perturbation theory for a reaction–diffusion fold (*Nonlinearity*, reference [2] of the paper). Their Theorem 4.3 establishes passage through the fold for fixed Galerkin rank under its hypotheses. Here we study the first-exit map of the PDE itself, estimates uniform across Galerkin ranks, and the optimal resolution required in the joint limit.
 
-The 67-page A4 article includes 14 figures and two tables. The PDF and the complete
-LaTeX file are `first-exit.pdf` and `first-exit.tex`. The latter includes all
-drawings, the compressed heat maps, tables and bibliography. A reader can
-compile this one file with pdfLaTeX without a Python installation, shell escape
-or external assets.
+![Geometry of entry, reduced fold, delayed first hit](docs/figures/geometry.png)
 
-## Reading the proofs
+*Figure 1 (paper, p. 2). The dashed path tracks attracting equilibria to the reduced fold. The solid path for a positive time-scale ratio reaches the exit section later. The vertical gap in the slow variable measures the delay. This is a geometric schematic, not a numerical trajectory.*
 
-Start with Figure 1 and Section 1.1 on page 2. In the PDF the three italic
-questions link to Sections 3, 7 and 8. Section 1.2 gives the quantitative
-answers on pages 3–4. The bridge from Theorem 2.6 to Section 3 on page 11
-explains the time scale for the first proof. See Figures 6–7 for the
-passage, Figure 9 for comparing two orbits, Figures 10–11 for the lower
-bound and Figure 13 for the order of limits.
+## Mathematical setup
 
-## Building and reproducing
+On a fixed interval $I=(-L/2,L/2)$, with homogeneous Neumann boundary conditions, the two fields satisfy
 
-Use Bash, TeX Live with the packages in the preamble (including AMS,
-Latin Modern, mathtools, enumitem, booktabs, microtype, TikZ, geometry and
-hyperref), Poppler tools and a Python environment with the versions in
-`requirements.txt`. The reference build used Python 3.14.4 and pdfTeX 1.40.28.
-Run the following commands in the extracted directory.
+$$
+\begin{aligned}
+u_t&=\Delta u+u^2-v+H^u(u,v,\varepsilon),\\
+v_t&=\varepsilon\left[\Delta v-1+Qg(u,v,\varepsilon)\right],
+\end{aligned}
+$$
+
+where $Qz=z-\langle z\rangle$ removes the spatial mean. Here $u$ is the fast field, $v$ the slow field, $\varepsilon>0$ the time-scale ratio, and $\theta=\varepsilon t$ the slow time. The initial fields vary independently in small spectral Sobolev balls of order $h\ge1$ with fixed slow mean $b_0$. The paper assumes smooth reactions and the local fold conditions in Section 2.
+
+Let $a=\langle u\rangle$ be the fast mean. The first exit is its first upward hit of a fixed level $\rho>0$. At Galerkin rank $N$ retain the modes $0,\ldots,N-1$; $N=\infty$ denotes the full PDE. The exit records the time and both spatial fields:
+
+$$
+E_N^\varepsilon=(\theta_{e,N},v_{e,N},u_{e,N}).
+$$
+
+## Main mathematical results
+
+### 1. Uniform first-exit expansion (Theorem 2.1)
+
+The first hit exists and is transverse, with a precise expansion
+
+$$
+\theta_{e,N}=T_N+\varepsilon^{2/3}D_N
++\varepsilon\log(\varepsilon^{-1/3})J_N
++\varepsilon C_{T,N}+O(\varepsilon^{17/16}).
+$$
+
+Here $T_N$ is the reduced fold time; $D_N>0$ is determined by the first Airy zero, fast curvature and reduced velocity at contact. The time and both $H^1$ exit fields admit expansions with uniform remainders for the PDE and every Galerkin rank.
+
+### 2. Sharp Galerkin error and optimal resolution (Theorems 2.3–2.4)
+
+For the non-affine-feedback case characterized in the paper, there is a reaction-dependent index $d\in\{0,1,2\}$. The worst-case time error and exit-triple error have the sharp order
+
+$$
+R(N,\varepsilon)=N^{-2h-2}\bigl(N^{-2d}+\varepsilon\bigr).
+$$
+
+More precisely, with the suprema taken over the entrance balls,
+
+$$
+\sup |\theta_{e,N}-\theta_{e,\infty}|
+\asymp \sup\|E_N^\varepsilon-E_\infty^\varepsilon\|
+\asymp R(N,\varepsilon).
+$$
+
+This includes matching lower bounds, not only an upper estimate for one Galerkin algorithm. Given a target error scale $\tau\downarrow0$ while $N\to\infty$ and $\varepsilon\downarrow0$:
+
+- Uniform error $o(\tau)$ over the entire input ball holds **if and only if** $R=o(\tau)$.
+- Error $o(\tau)$ for every fixed input holds **if and only if** $R=O(\tau)$.
+
+For the exit time, the order is also optimal among deterministic predictors that see the same two projections of the initial fields. The affine exceptional case is treated separately in the manuscript.
+
+### 3. A genuine order-of-limits effect (Theorem 2.6)
+
+The unscaled exit triple converges in every joint limit. But the normalized truncation error can remember the relative speed of the two limits. For the explicit reaction pair $f=u^2-v$, $g=uv^2$, the paper constructs smooth input and ranks for which the scaled exit error depends on the limit of
+
+$$
+\varepsilon(N\pi/L)^2.
+$$
+
+Taking the rank limit first or the small-parameter limit first yields distinct limiting corrections in both exit time and the first nonconstant slow mode. This explains why convergence alone cannot determine resolution at finer scales.
+
+## How the proofs work
+
+The proof roadmap in Section 1.1 (p. 2) answers three questions.
+
+**A. What determines the delay? (Sections 3–6.)** Solve the stationary elliptic problem near the fold. Only one fast direction loses stability. The rescaled motion has a scalar Riccati leading equation and an Airy-function solution selected by tracking the attracting branch. Match this local solution to the outgoing fast orbit using the increasing fast mean as a time coordinate, so that the expansion remains valid all the way to the actual exit section.
+
+![Airy profile and inverse-time matching](docs/figures/inverse.png)
+
+*Figure 7 (p. 25). The Airy trajectory determines the leading delay; inverse time and the outgoing frozen travel time are used to reach the prescribed exit.*
+
+**B. How far can omitted modes move the exit? (Sections 7–9.)** Compare the PDE and Galerkin evolutions from the same entrance. Backward adjoint estimates capture the part of the initial truncation error that survives diffusion. During the fast jump, compare trajectories at equal fast means rather than only at equal times, separating time shifts from field differences.
+
+**C. Why are these bounds optimal? (Sections 8–11.)** Two initial fields agreeing in every retained mode are indistinguishable to any predictor using only those modes. Omitted modes $N$ and $N+m$ can multiply to generate a retained low mode $m$. The exit-map response to these perturbations supplies the matching lower bounds; comparing slow diffusion with fast relaxation then identifies the order-of-limits mechanism.
+
+![High-mode interaction and competing diffusion time scales](docs/figures/modes.png)
+
+*Figure 10 (p. 41). The omitted modes 6 and 8 generate the retained mode 2 through their product. Their fast and slow diffusion factors evolve on distinct time scales. This is the mechanism by which fine spatial structure can alter a coarse exit prediction.*
+
+## See the actual solution
+
+The following numerical example uses the paper's equation (C.1), with
+
+$$
+u_t=u_{xx}+u^2+0.8u^3-v,\qquad
+v_t=\varepsilon\left[v_{xx}-1+Q((1+60u)v^2)\right].
+$$
+
+The interval is $(-\pi/2,\pi/2)$, $\varepsilon=8\times10^{-6}$, and the entrance is a nonconstant slow profile $w=0.04-0.023e_1+0.006e_2$ with its rank-12 attracting fast equilibrium. All projections use this same entrance.
+
+![Computed spatiotemporal fast and slow fields](docs/figures/fields.png)
+
+*Figure 2 (p. 6), computed rank-24 solution. Left: full space–time evolution of the fast and slow fields. Right: magnified passage at reduced contact and first exit. The fast field changes sign at different times across the interval. At first hit its mean is 0.12, but its endpoint values are approximately 0.1583 and 0.0786. The spatial profile is not captured by the mean alone.*
+
+![Exit time and spatial field error versus retained modes](docs/figures/resolution.png)
+
+*Figure 12 (p. 50). The number of retained modes changes both the predicted exit time and the exit-field accuracy. The graphs compare numerical finite-rank solutions, using rank 24 as a reference checked by rank and integration refinement. They illustrate the mechanism; the sharp uniform estimate is established by proof.*
+
+## Reproduce and read the paper
+
+The paper includes **14 figures and two tables**. The self-contained LaTeX source is buildable without shell escape or Python; Python is used to reproduce computations and plots.
 
 ```sh
 sha256sum --check FINAL.sha256
@@ -43,90 +129,6 @@ sha256sum --check FINAL.sha256
 ./reproduce.sh
 ```
 
-The build runs three passes in each of two directories and compares their
-PDFs. Alternatively, run `pdflatex -no-shell-escape -halt-on-error first-exit.tex`
-three times in a directory containing just the source. The build script pins
-the date for byte comparison. Different TeX installations can change the PDF.
-Numerical checks use tolerances. Library, processor or platform differences
-can affect last digits. Hashes identify the supplied files.
+For software requirements, integration tolerances, source arrays and figure data, read [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For a Chinese reading guide, see [NEW-FIGURES-zh.md](NEW-FIGURES-zh.md). All figures shown above are rendered from the paper's own reproducible artwork, not newly drawn approximations.
 
-The reproduction script regenerates all numerical files in `output/`, checks the
-table cells, formulas, embedded figures and diagnostics, and writes separate TeX
-files and PDFs for all 14 figures in `build/artwork/`. The plot for Figure 14 is
-generated directly by `checks/panels.py`. The other 13 have TikZ copies in
-`figures/`. The generators compare to the article without modifying its text.
-The numerical studies underlying the original ten figures and two tables run
-first (dynamic, memory, pair, orders, fastpair, competition and sensitivity).
-
-## One trajectory viewed in four ways
-
-For Figures 2, 5, 8 and 12 use (2.3) on the interval \((-\pi/2,\pi/2)\)
-with homogeneous Neumann conditions and \(\theta=\varepsilon t\).
-The reactions are those of (C.1). Before projection the system is
-
-\[
-u_t=u_{xx}+u^2+0.8u^3-v,\qquad
-v_t=\varepsilon\left[v_{xx}-1+Q((1+60u)v^2)\right],
-\qquad Qz=z-\langle z\rangle.
-\]
-
-The average is normalized by the interval length. With \(e_0=1\),
-\(e_j=\sqrt2\cos(j(x+\pi/2))\) for \(j\ge1\), the entrance is
-\(w=0.04-0.023e_1+0.006e_2\), \(u_i=U_{12}(w)\).
-Compute the lower equilibrium once at rank 12 and project the same pair at
-every rank, padding with zeros as needed. Here \(\varepsilon=0.02^3\).
-The two entrance distances in (2.2) for \(h=1\) are approximately 0.0247541
-and 0.0351852. The stop is the first upward crossing of \(\langle u\rangle=0.12\).
-The slow mean is \(0.04-\theta\). The field norm is the square root of
-\(\sum_j (1+j^2)|c_j|^2\) for coefficients \(c_j=\langle f e_j\rangle\).
-
-- `checks/fields.py` integrates ranks 1–8, 12, 16, 24 and 32 by Radau in
-  shifted fast time. It uses an analytic Jacobian, exact slow mean, \(3n+1\)
-  midpoint products, relative and absolute tolerances 6e-13 and 6e-17, and
-  maximum step 40. The event check includes interior extrema of the dense
-  cubics. It also computes reduced contact \(T_{24}\) and the nearby zero
-  \(\theta_H\) of \(H\) along the evolving slow field. The latter uses the
-  equilibrium of the frozen fast problem. The actual fast state can still lag.
-- `checks/field_checks.py` separately solves for the entrance, evaluates the
-  polynomial terms by even Fourier convolution and integrates both means by
-  BDF at all twelve ranks. Its variable is \((\theta-0.0395)/0.0004\), the
-  tolerances are 2e-13 and 2e-17 and the maximum step is 0.4. A separate
-  tangent calculation locates reduced contact, and a bordered system locates
-  the stationary state and its kernel along the BDF solution. Four additional
-  Radau checks vary rank and step control as in Appendix C.1. Comparisons use
-  2,678 time entries, including repeated landmarks. At a time within roundoff
-  or integration error of the other stop we use its endpoint if earlier.
-  Each exit map is always evaluated at its own hit.
-- `checks/field_plots.py` generates `fields`, `amplitudes`, `profiles` and
-  `resolution`. Only the four dense colour arrays and two colour bars use
-  embedded RGB samples. Curves, annotations and symbols are vector objects.
-- `checks/plot_checks.py` checks the CSVs, raw trajectories, signs, vector
-  coordinates, normalization and marker positions. It reconstructs both fields
-  by Chebyshev recurrence and decodes all inline images from the standalone
-  PDF and, when present, the article. The check writes unquantized field arrays
-  to `build/raw-grid.npz`, with `full_values` and `zoom_values` indexed by
-  time, field and increasing space. Diagnostics are in `build/*-checks.json`.
-
-Rank 24 is a numerical reference checked by raising the rank and refining
-the integration. The reported differences are floating-point diagnostics
-for these finite systems. They give neither enclosures of the infinite-dimensional
-solution nor explicit thresholds for the local theorems.
-
-## Reading the data
-
-Use `numpy.load(path, allow_pickle=False)`. All NPZ arrays have numeric entries.
-Times in plots are in slow units unless the axis explicitly rescales them.
-Space in plots is \(x/\pi\), increasing from \(-1/2\) to \(1/2\).
-
-| File in `output/` | Contents |
-|---|---|
-| `fields.json` | Parameters, times, event residuals and slopes, means, endpoint and centre values, rank diagnostics |
-| `field-runs.npz` | `rank_n` rows at accepted Radau steps, including the initial point and terminal event. Columns are shifted fast time, slow time, n coefficients of u, n coefficients of v, starting at mode 0 |
-| `fields.npz` | `full`, `zoom`, `mode`, `stage` prefixes with `_theta` and `_coeff` arrays. Coefficients indexed by time, field (u then v), mode. Includes stage values, frozen and reduced profiles, zero curves as pairs of space and slow time, and exit coefficients padded to 32 modes |
-| `slices.csv` | Seven stages at 121 locations each, with slow time, fast time, space, scaled space, both fields and their means |
-| `exit-errors.csv` | One row per rank, signed slow hit difference from rank 24 and the two positive or zero field distances at the respective hits |
-
-The seven stages are entry, \(\theta=0.02\), \(T_{24}-4\eta^2\), \(T_{24}\),
-\(\theta_H\), \(\theta=0.04\) and the first hit. Figure 12 displays only
-the time and field differences resolved by the numerical comparisons.
-See `NEW-FIGURES-zh.md` for a brief reading guide in Chinese.
+The paper is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [CITATION.cff](CITATION.cff) for citation information.
