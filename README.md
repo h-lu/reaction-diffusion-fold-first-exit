@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology · 24 December 2026**
 
-[Zenodo DOI 10.5281/zenodo.25596141](https://doi.org/10.5281/zenodo.25596141) · [Read the 67-page paper](first-exit.pdf) · [Download LaTeX](first-exit.tex) · [Frozen paper and reproducibility archive](first-exit-roadmap-source.zip) · [Detailed reproduction instructions](REPRODUCIBILITY.md)
+[Zenodo DOI 10.5281/zenodo.25596141](https://doi.org/10.5281/zenodo.25596141) · [Hexagon 2612.07129v1](https://hexagonmath.org/2612.07129v1) · [Read the 67-page paper](first-exit.pdf) · [Download LaTeX](first-exit.tex) · [Frozen paper and reproducibility archive](first-exit-roadmap-source.zip) · [Detailed reproduction instructions](REPRODUCIBILITY.md)
 
 ## What problem does this paper solve?
 

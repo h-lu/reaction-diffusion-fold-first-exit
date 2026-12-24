@@ -11,3 +11,7 @@ type: article
 url: https://github.com/h-lu/reaction-diffusion-fold-first-exit
 doi: 10.5281/zenodo.25596141
 license: CC-BY-4.0
+identifiers:
+  - type: url
+    value: https://hexagonmath.org/2612.07129v1
+    description: Hexagon preprint
