@@ -100,4 +100,3 @@ Space in plots is $x/\pi$, increasing from $-1/2$ to $1/2$.
 The seven stages are entry, $\theta=0.02$, $T_{24}-4\eta^2$, $T_{24}$,
 $\theta_H$, $\theta=0.04$ and the first hit. Figure 12 displays only
 the time and field differences resolved by the numerical comparisons.
-See `NEW-FIGURES-zh.md` for a brief reading guide in Chinese.

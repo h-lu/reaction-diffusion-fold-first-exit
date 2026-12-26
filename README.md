@@ -129,6 +129,6 @@ sha256sum --check FINAL.sha256
 ./reproduce.sh
 ```
 
-For software requirements, integration tolerances, source arrays and figure data, read [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For a Chinese reading guide, see [NEW-FIGURES-zh.md](NEW-FIGURES-zh.md). All figures shown above are rendered from the paper's own reproducible artwork, not newly drawn approximations.
+For software requirements, integration tolerances, source arrays and figure data, read [REPRODUCIBILITY.md](REPRODUCIBILITY.md). All figures shown above are rendered from the paper's own reproducible artwork, not newly drawn approximations.
 
 The paper is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [CITATION.cff](CITATION.cff) for citation information.
