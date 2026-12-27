@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: "Airy delay and sharp Galerkin resolution for first exit at a reaction-diffusion fold"
+  description: >-
+    Lean proofs of uniform passage and a first-exit expansion for a Neumann
+    reaction-diffusion system and its cosine Galerkin truncations. The results
+    include sharp observation and prediction errors, uniform and fixed-input
+    resolution criteria, coefficient estimates with an affine exception,
+    and path-dependent limits of normalized errors for one smooth input.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.AP, math.DS]
+  msc2020: ["35K57", "35B25", "34E17"]
+sources:
+  - title: "Airy delay and sharp Galerkin resolution for first exit at a reaction-diffusion fold"
+    authors: ["Haibo Lu"]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    id: "https://doi.org/10.5281/zenodo.25596141"
+    location: "Section 2, pages 7–11. Theorems 2.1, 2.3, 2.4 and 2.6 and Proposition 2.5."
+    note: >-
+      Version 1.0.0, 24 December 2026. Hexagon 2612.07129v1.
+      https://github.com/h-lu/reaction-diffusion-fold-first-exit/blob/d0b2e7a2481b1cedecef24d025d03a8630580037/first-exit.pdf
+related_formalizations:
+  - id: "https://github.com/h-lu/longest-period-canard-lienard/tree/f96ee0899e55c0bebc25655df246d970d3985dd0/Canard"
+    relationship: builds-on
+    note: >-
+      Eleven source files in Solution/Canard supply the Airy, Riccati and
+      ordinary differential equation results. Only import paths were relocated.
+      Upstream entry PALOMAR-2026-12-24-000168, version 1.
+status:
+  scope: >-
+    Five proved results from Section 2. The sorry count and axiom list refer
+    to the proof side. Challenge.lean contains the five comparison placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: FoldExit.theorem_2_1, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: FoldExit.theorem_2_3, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: FoldExit.theorem_2_4, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: FoldExit.proposition_2_5, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: FoldExit.theorem_2_6, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Statement preparation, continuation of the proof development,
+        migration of the existing proofs to Lean modules and local checks
+        using Lean, Lake and Mathlib.
+    - method: agent
+      framework: Google Antigravity
+      models: ["Gemini 4 Neon (XHigh)"]
+      tool_setup: Initial layered Lean proof development before continuation in Codex.
+    - method: other
+      tool_setup: Lean and Mathlib tactics in the original proof development.
+  notes: >-
+    The paper's AI disclosure covers the mathematical work and manuscript.
+    The formalization retains the existing proofs without assigning individual
+    declarations to particular tools.
+review:
+  status: self-assessed
+  notes: >-
+    Local build, axiom checks and replays of the five-result proof export with
+    LeanChecker, Con-Ron and NanoDa succeeded. Protected comparison remains
+    outstanding. No independent human alignment review or official Palomar
+    verification is claimed.
+fidelity:
+  divergences: >-
+    Rank zero denotes the full PDE. Weighted real square-summable coordinates
+    represent the spectral spaces. Sharp lower bounds are written using witnesses
+    and adjustable positive constants. Theorems 2.3 and 2.4 project from
+    one result that characterizes the affine exception and treats each
+    finite index. Proposition 2.5 includes bounds for the affine case.

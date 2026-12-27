@@ -82,6 +82,24 @@ $$
 
 Taking the rank limit first or the small-parameter limit first yields distinct limiting corrections in both exit time and the first nonconstant slow mode. This explains why convergence alone cannot determine resolution at finer scales.
 
+## Lean 4 formalization
+
+[![Official mechanical verification CI](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/workflows/lean.yml)
+
+The five core Section 2 results are formalized in Lean 4.36.0 with pinned Mathlib, in the [formalization project](formalization/README.md). The exact statement definitions and quantifiers are in [Statement.lean](formalization/Statement.lean), and the proof declarations are in [Solution.lean](formalization/Solution.lean).
+
+| Paper result | Lean declaration | Mathematical contribution |
+| --- | --- | --- |
+| Theorem 2.1 | `FoldExit.theorem_2_1` | Uniform first passage and exit expansion for the PDE and Galerkin truncations, including the Airy regime. |
+| Theorem 2.3 | `FoldExit.theorem_2_3` | Matching sharp orders for five exit observations and deterministic time prediction from the retained initial modes. |
+| Theorem 2.4 | `FoldExit.theorem_2_4` | Necessary and sufficient resolution criteria along joint small-parameter/high-rank sequences, both uniformly over the entrance ball and for each fixed input. |
+| Proposition 2.5 | `FoldExit.proposition_2_5` | Finite-index coefficient estimates and the local affine exceptional case. |
+| Theorem 2.6 | `FoldExit.theorem_2_6` | Path dependence of normalized errors and distinct iterated limits for a common smooth input and increasing ranks. |
+
+A fresh local build checked all **1,435 Lean source modules**. The five proof declarations and their types use exactly the three standard axioms `propext`, `Quot.sound` and `Classical.choice`. LeanChecker, Con-Ron (verified mode) and NanoDa independently accepted the same proof export; 572 additional migrated modules were replayed separately by LeanChecker. The official CI badge above tracks the separate GitHub mechanical-verification workflow for this repository.
+
+The [Lean README](formalization/README.md) describes the theorem statements, source correspondence, dependency pins and reproducible build commands. The [comparison configuration](formalization/comparator.json) specifies all five target names. [License scope](LICENSE-SCOPE.md) distinguishes the original Lean code (Apache-2.0), preserved upstream notices and the original CC BY 4.0 manuscript.
+
 ## How the proofs work
 
 The proof roadmap in Section 1.1 (p. 2) answers three questions.
