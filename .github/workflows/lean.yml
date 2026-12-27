@@ -17,7 +17,7 @@ jobs:
         include:
           - config: formalization/comparator.json
             metadata: formalization/formalization.yaml
-            request: pdefoldexit20261227
+            request: pde020261227
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
