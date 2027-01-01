@@ -1,5 +1,9 @@
 # Airy delay and sharp Galerkin resolution for first exit at a reaction-diffusion fold
 
+[![Official mechanical verification CI](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/runs/52044258246)
+
+**Formalization scope:** Theorems 2.1, 2.3, 2.4 and 2.6, and Proposition 2.5: all five core Section 2 results passed official verification. [official run](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/runs/52044258246).
+
 **Haibo Lu · Shanghai Institute of Technology · 24 December 2026**
 
 [Zenodo DOI 10.5281/zenodo.25596141](https://doi.org/10.5281/zenodo.25596141) · [Hexagon 2612.07129v1](https://hexagonmath.org/2612.07129v1) · [Read the 67-page paper](first-exit.pdf) · [Download LaTeX](first-exit.tex) · [Frozen paper and reproducibility archive](first-exit-roadmap-source.zip) · [Detailed reproduction instructions](REPRODUCIBILITY.md)
@@ -84,7 +88,7 @@ Taking the rank limit first or the small-parameter limit first yields distinct l
 
 ## Lean 4 formalization
 
-[![Official mechanical verification CI](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/reaction-diffusion-fold-first-exit/actions/workflows/lean.yml)
+
 
 The five core Section 2 results are formalized in Lean 4.36.0 with pinned Mathlib, in the [formalization project](formalization/README.md). The exact statement definitions and quantifiers are in [Statement.lean](formalization/Statement.lean), and the proof declarations are in [Solution.lean](formalization/Solution.lean).
 
